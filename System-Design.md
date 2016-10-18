@@ -96,6 +96,6 @@ The db queries to satisfy such business reporting needs often are long and expen
 The simple thing to mention here is that you don’t want those queries to be pummeling the live master database, so you can replicate the data off to a reporting slave, and hit that instead.
 
 Another big business need is security, so you could potentially talk about that angle too. How might you stop DDOS attacks is a typical fun one here. 
-Another take on all this
+##Another take on all this
 To watch someone working through actual numeric back-of-the-envelope calculations that illustrate/apply some of the ideas above, and more besides, please read through / watch the (short!) vids at the following site: 
 https://www.hiredintech.com/classrooms/system-design/lesson/55

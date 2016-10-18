@@ -1,9 +1,9 @@
 This kind of question can be viewed through a few primary lenses:
 
-###Basic components to satisfy the core use case(s)
-###Scalability
-###Maintainability / Operationalizing
-###Extensibility / Business needs
+*Basic components to satisfy the core use case(s)
+*Scalability
+*Maintainability / Operationalizing
+*Extensibility / Business needs
 
 Here’s a quick example of the kind of thinking that you do, and the examination of design through each of these lenses.
 

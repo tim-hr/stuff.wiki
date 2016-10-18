@@ -1,5 +1,5 @@
 
-Angular "directives" can be usefully thought of us custom extensions to HTML, both Angular-wide extensions and custom to your specific application.
+Angular "directives" can be usefully thought of as custom extensions to HTML, both Angular-wide extensions and custom to your specific application.
 
 The Angular designers consciously aimed for this "extending HTML" feel to directives. They visually look like HTML extensions:
 

@@ -1,17 +1,17 @@
 This kind of question can be viewed through a few primary lenses:
 
-Basic components to satisfy the core use case(s)
-Scalability
-Maintainability / Operationalizing
-Extensibility / Business needs
+###Basic components to satisfy the core use case(s)
+###Scalability
+###Maintainability / Operationalizing
+###Extensibility / Business needs
 
 Here’s a quick example of the kind of thinking that you do, and the examination of design through each of these lenses.
 
-Prefatory note: The material below was entirely typed out in the span of an hour or so, including a long break during which the author was hobbling around trying to get his foot to wake up after sitting on it for a long time, and stopping to get tea and check mail and do other things.  The point is that if this can be _typed_ in that time period, you can certainly _talk_ about at least substantial portions of this in much less time, even including scribbling boxes and arrows on a whiteboard while you are talking.
+<em>Prefatory note:</em> The material below was entirely typed out in the span of an hour or so, including a long break during which the author was hobbling around trying to get his foot to wake up after sitting on it for a long time, and stopping to get tea and check mail and do other things.  The point is that if this can be _typed_ in that time period, you can certainly _talk_ about at least substantial portions of this in much less time, even including scribbling boxes and arrows on a whiteboard while you are talking.
 Basic components to satisfy the core use case(s)
 For a URL shortening service, the core uses are the initial shortening and the subsequent expansion. Nothing else is really required.
 
-Shortening
+##Shortening
 
 Algorithmically you can consider how the shortening takes place. There will be some hashing mechanism. That mechanism should be reasonably efficient, you can discuss options. You don’t have to have anything suitable actually memorized, but you can talk about the characteristics of that algorithm that you’d look for. In this case, the primary motivation is shortness, so you’d want to find a hash that processed a URL into only a single-digit number of alphanumeric characters, probably.
 
@@ -23,7 +23,7 @@ What component of the architecture does the processing of this hash? Is it the w
 
 How do you handle storing the resulting hash? What type of data store do you consider? Why might one be better than another?
 
-Expansion
+##Expansion
 
 Given some short hash of a URL, you look up the corresponding full URL and issue a redirect. (Which type of redirect?  301? 302? Something else?)
 
@@ -31,7 +31,7 @@ Which type of server in your architecture handles the request?
 
 How do you do the data lookup?
 
-System Components
+##System Components
 
 Putting the above together, you can sketch out the system to minimally satisfy the core use cases as simply consisting of a single web server that performs the hashing itself, storing the resulting hash in a single instance of a relational db like Postgres. The hash is the indexed id of the URL. Collisions are primitively handled with an incremented suffix added to the hash result. Then the shortened URL is converted to the long form by the same cluster of web servers, who simply look up from Postgres and issue a 302 redirect (temporary type of redirect, because we probably want to see the traffic again later for tracking/reporting reasons rather than have the browser never send that user to us again).
 

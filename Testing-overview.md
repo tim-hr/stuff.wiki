@@ -10,6 +10,12 @@ Integration tests focus on testing the integration (the contract) between two or
 ## End-to-end tests
 End-to-end tests are a kind of large integration test that treat an entire system or sub-system as a "black box" and usually involve manipulating the UI.
 
+## Browser tests
+For web systems, it's common nowadays to use testing frameworks (often involving Selenium) that drive headless browsers to run your tests. You can render your components or pages in context, with a full rendering engine and JavaScript engine, and see the rendered results as snapshots saved to disk or otherwise collect data about what happens when you really run the system "live".
+
+## Headless browsers
+A headless browser is one that doesn't display to the screen but otherwise functions just like a regular browser. This is helpful for distributing your testing out to servers (often Linux machines) that don't have displays.
+
 ## Automated tests
 Automated tests run, of course, automatically.
 

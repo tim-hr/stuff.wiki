@@ -59,9 +59,13 @@ The web server doesn’t write much to its own disk (aside from logs) so it will
 
 Note: you can mention that if this weren’t a Node server, and if this system weren’t so simple, with no dependencies other than on the database itself, you’d also face the potential for the web server to bog down while waiting for synchronous service calls to return. In a system unlike Node, where serving each request consumes considerable resources in order to service, the client requests will quickly stack up in a high-traffic situation, while waiting for 2nd- or 3rd-party calls to return, and the later requests can wind up dropping on the floor from timeouts.
 
-The database is also most likely to be a failure point, resource-wise, when it is “out of CPU”, in a manner of speaking. This might or might not literally mean that the CPU is actually visibly pegged. It means rather that the database as a program can only absorb so much computational load in terms of executing simultaneous queries, especially complex / long-running queries. The emphasis here is on queries being long-running. Similar to the failure mode described above, queries can stack up in the processing queue (although database servers are multi-threaded, there are limits to how much context switching among parallel queries they can really do).
+The database is also most likely to be a failure point, resource-wise, when it is “out of CPU”, in a manner of speaking. This might or might not literally mean that the CPU is actually visibly pegged, perhaps a better way to say this is "running out of time". Meaning that the database as a program can only finish processing queries  in terms of executing simultaneous queries, especially even slightly long-running queries. Similar to the failure mode described above, queries can stack up in the processing queue (although database servers are multi-threaded, there are limits to how much context switching among parallel queries they can really do).
 
-The really common ways that databases wind up getting asked to do much work per query is when proper indexes aren’t applied, so every query triggers a table scan. Or if there are too many / too-ugly joins that trigger a ton of processing per query.  Or if lock contention becomes a problem (too many queries trying to update the same row or set of rows, given your database settings).
+Some common ways that databases wind up getting asked to do much work per query:
+
+* when proper indexes aren’t applied, so every query triggers a table scan.
+* Or if there are too many / too-ugly joins that trigger a ton of processing per query.
+* Or if lock contention becomes a problem (too many queries trying to update the same row or set of rows, given your database settings).
 
 In your case, there’s hardly anything going on here. The naive initial solution has literally a two (or so) column table with the short URL as an indexed key, there’s nothing to join and the lookup will be fast due to the index. It’s pretty hard to see the system failing due to db lookups, this given. 
 
@@ -86,6 +90,7 @@ You’ll want to implement backups for your data.  Replicating your master datab
 Speaking of downtime, what does happen when the system is down, either planned maintenance, or unplanned?  Since the component that’s crashing might be your normal web servers, you may want to have a separate dedicated server (or 3rd party service) to serve a maintenance page. Or perhaps you build it into your main web server, but in a way that falls back to simple static web page serving, so can still be served even if most things are broken. (A static page might not work well though if you want to display partially-dynamic things like announcing the time window of a specific scheduled downtime).
 
 There’s a lot more stuff you can do in this area, of course (all these sections could be expanded into book-length treatments of all the possibilities and edge cases and strategies, obviously), but touching on the basics above will be very reassuring to your interviewer.
+
 ##Extensibility / Business needs
 One VERY oft-overlooked angle to system design is catering to the business needs that drive the existence of this technical system in the first place. 
 
@@ -96,6 +101,9 @@ The db queries to satisfy such business reporting needs often are long and expen
 The simple thing to mention here is that you don’t want those queries to be pummeling the live master database, so you can replicate the data off to a reporting slave, and hit that instead.
 
 Another big business need is security, so you could potentially talk about that angle too. How might you stop DDOS attacks is a typical fun one here. 
-##Another take on all this
+
+##A quantitative estimation approach to all this
+With the above basics in place, you can now try numerically estimating traffic and thereby figuring out what your pain points are likely to be and what options you have to address them.
+
 To watch someone working through actual numeric back-of-the-envelope calculations that illustrate/apply some of the ideas above, and more besides, please read through / watch the (short!) vids at the following site: 
 https://www.hiredintech.com/classrooms/system-design/lesson/55

@@ -9,19 +9,19 @@ The Angular designers consciously aimed for this "extending HTML" feel to direct
 <date-picker></date>
 ```
 
-An HTML `class` attribute
+**An HTML `class` attribute**
 
 ```
 <input type="text" class="date-picker"/>
 ```
 
-A custom attribute on an element
+**A custom attribute on an element**
 
 ```
 <input type="text" date-picker/>
 ```
 
-An HTML comment
+**An HTML comment**
 
 ```
 <!--directive:date-picker-->

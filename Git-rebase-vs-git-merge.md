@@ -17,5 +17,5 @@ In either style of integrating your changes into a branch, conflicts with previo
 
 `git merge` is safe, in that respect. It's less likely to create conflicts, and because history is preserved, it's easier to see what happened.
 
-The safe was to use `git rebase` is to only use it on local, private branches, to pull in upstream or remote changes and keep your own changes at the tip of a freshly-updated branch. Thus you can keep up with teammates' changes while maintaining a clean, linear history. 
+The safe way to use `git rebase` is to only use it on local, private branches, to pull in upstream or remote changes and keep your own changes at the tip of a freshly-updated branch. Thus you can keep up with teammates' changes while maintaining a clean, linear history. 
 

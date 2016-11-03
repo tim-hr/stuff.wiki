@@ -21,6 +21,10 @@ There's a **lot** of imperative logic hidden behind HTML5 tags such as `<video>`
 
 More broadly, the way that HTML is rendered (in conjunction with CSS) is [fantastically complex](https://www.html5rocks.com/en/tutorials/internals/howbrowserswork/). As a programmer, you enjoy the benefit of an enormous amount of programming logic that resides behind this declarative markup language. 
 
+### How is that different from just using an app like Word? 
+
+A declarative language is still a language. Even though Word can visually style your document in a way that similar to HTML... you don't programmatically parse a Word doc to produce its result. Instead, you manipulate a GUI. It isn't a language.
+
 ### SQL is declarative?
 
 A SQL statement can look like it's specifying imperative logic... do exactly this, then that, then this other thing:
@@ -61,11 +65,6 @@ As you can see, that looks pretty different from a SQL query. The step-by-step l
 You might say that any compiler or interpreter translates from your higher-level, imperative instructions into lower-level instructions that are harder for you to write or understand. Abstracting away that low-level complexity has been key to increasing programmer productivity for a long time. So -- how is this different from SQL, say?
 
 The difference is that a declarative language gives you *no way* to write in the imperative style. You aren't asking the interpreter or engine to convert your imperative instructions into a lower-level imperative instructions. You're asking the engine to translate your declarations of what you want produced into _whatever happens_ to produce that output. 
-
-
-### How is that different from just using an app like Word? 
-
-A declarative language is still a language. Even though Word can visually style your document in a way that similar to HTML... you don't programmatically parse a Word doc to produce its result. Instead, you manipulate a GUI. It isn't a language.
 
 ### Functional languages?
 

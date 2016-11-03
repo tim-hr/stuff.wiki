@@ -1,4 +1,4 @@
-## Why a networked in-memory cache is faster than hitting your own file system
+## Why a networked in-memory cache can be faster than hitting even a local database
 
 ### How fast is looking up something in Redis?
 
@@ -32,7 +32,7 @@ See the "Latency induced by network and communication" section in [http://redis.
 
 * Redis processes most commands ultra-fast -- in less than 1 microsecond.
 * Communicating with Redis is very fast -- takes 30 to 200 microseconds.
-* Communicating with database server will similarly be very fast -- ~200 microseconds, say.
+* Let's assume communicating with a local database server will be effectively instantaneous, in the low microseconds.
 * HOWEVER Your db server will take an order of magnitude longer than looking up a cached result -- from a few milliseconds up to hundreds of milliseconds for more complex queries.
 
 #### Conclusion

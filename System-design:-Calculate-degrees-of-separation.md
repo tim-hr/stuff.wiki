@@ -40,7 +40,7 @@ Instead of looking directly for Person B, it's a lot more efficient on average t
 
 Same scenario as above -- Person A has 100 friends, who then have 10,000 friends, who then have 1,000,000 friends. And the same holds for Person B.
 
-![image](http://i.imgur.com/FI5KZr4l.png)
+![image](http://i.imgur.com/tRnMzqWl.png)
 
 Notice how the "common friends" approach can dramatically cut down the processing.
 

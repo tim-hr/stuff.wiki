@@ -1,3 +1,5 @@
+# System design: How would you design a two player online chess game?
+
 ## The essence of this problem
 
 The key here isn't really making a working 2-player chess game that only plays a single game at a time. It's assumed that you can do that, or at least that would be a different kind of a problem, more focused on implementation than on design.
@@ -75,10 +77,10 @@ We'll try to keep things simple. So at the top level, let's say there are the fo
 The interesting action naturally takes place inside a Game, which we will define as skeletally as possible:
 
 * Game
-	1. `player1`: the uuid of that Player
-	1. `player2`: the uuid of that Player
-	1. `lastActive`: timestamp in epoch time
-	1. `moveHistory`: array of strings in standard chess move notation
+  1. `player1`: the uuid of that Player
+  1. `player2`: the uuid of that Player
+  1. `lastActive`: timestamp in epoch time
+  1. `moveHistory`: array of strings in standard chess move notation
 
 The `lastActive` attribute would be tracked in order to allow us to expire games, as per the specification.
 
@@ -96,7 +98,7 @@ All the following attributes of a game instance can be inferred from `moveHistor
 
 Right after a given Game is loaded into memory from storage, init code would reconstruct the current state by replaying the moves in `moveHistory`.
 
-This approach is very DRY and fits in with some interesting design ideas, such as the "traditional databases are just global state, which is Bad, so rather than a monolithic schema for all uses, we should transform the event log into any schema we need" idea that partially inspired Redux. [TODO: add link]
+This approach is very DRY and fits in with some interesting design ideas, such as the "traditional databases are just global state, which is Bad, so rather than a monolithic schema for all uses, we should transform the event log into any schema we need" [idea that partially inspired Redux](https://www.confluent.io/blog/turning-the-database-inside-out-with-apache-samza/).
 
 For a typical game design, this "replay only" approach is probably a controversial storage choice since it requires extra processing before you can do even basic operations and makes the system more opaque to querying and indexing.
 

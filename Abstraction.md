@@ -1,3 +1,5 @@
+# Abstraction
+
 The heart of programming is defining good-enough abstractions of the real-world problem or situation that we are modeling.
 
 In so doing, you will need to ask and answer a bunch of questions about what is actually required, and why. Based on those requirements you can reduce the arbitrary complexity of the real-world situation down to just the stuff that matters to meet the needs of the people using the program.
@@ -66,7 +68,7 @@ You probably also want to separate out sales tax from the base price. The pre-ta
 </tr>
 <tr style="background-color: yellow">
 <td>subtotal</td>
-<td><em>double</em> (i.e., a decimal number)</td>
+<td><em>double</em></td>
 </tr>
 <tr style="background-color: yellow">
 <td>sales_tax</td>
@@ -175,7 +177,7 @@ If you also want to record which items were involved in the transactions, then y
 </tr>
 <tr>
 <td>price</td>
-<td><em>double</em> (i.e., a decimal number)</td>
+<td><em>double</em></td>
 </tr>
 </table>
 
@@ -354,10 +356,12 @@ Let's pursue the latter option.
 
 ## Making sense of the world
 
-As you can see, this abstraction of a cash register is probably going to get quite complex.
-
-However it is nowhere near as complex as trying to represent the full complexity of the real, physical item.
+As you can see, this abstraction of a cash register is probably going to get quite complex. However it is nowhere near as complex as trying to represent the full complexity of the real, physical item.
 
 Programming is a way of making sense of the world, limited but powerful.
 
 When we program, we are not just "telling computers what to do". There is real artistry in distilling a usable model of the endlessly complex real world into something we can understand and work with as humans. From there, yes, programmers also translate requirements into formats suitable for computer execution. But that translation process is impossible to execute effectively without having captured the right abstractions in the first place. The definition of "right" for a given modeling challenge is fluid and subtle, depending on a constellation of factors that are both human and technical, but ultimately mostly human.
+
+
+
+

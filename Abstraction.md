@@ -1,5 +1,3 @@
-# Abstraction
-
 The heart of programming is defining good-enough abstractions of the real-world problem or situation that we are modeling.
 
 In so doing, you will need to ask and answer a bunch of questions about what is actually required, and why. Based on those requirements you can reduce the arbitrary complexity of the real-world situation down to just the stuff that matters to meet the needs of the people using the program.

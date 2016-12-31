@@ -358,8 +358,6 @@ As you can see, this abstraction of a cash register is probably going to get qui
 
 Programming is a way of making sense of the world, limited but powerful.
 
-When we program, we are not just "telling computers what to do". There is real artistry in distilling a usable model of the endlessly complex real world into something we can understand and work with as humans. From there, yes, programmers also translate requirements into formats suitable for computer execution. But that translation process is impossible to execute effectively without having captured the right abstractions in the first place. The definition of "right" for a given modeling challenge is fluid and subtle, depending on a constellation of factors that are both human and technical, but ultimately mostly human.
+When we program, we are not just "telling computers what to do". Yes, programmers translate requirements into formats suitable for computer execution. But that translation process is impossible to execute effectively without having captured the right abstractions in the first place. The definition of "right" for a given modeling challenge is fluid and subtle, depending on a constellation of factors that are both human and technical, but ultimately mostly human.
 
-
-
-
+There is real artistry in distilling a usable model of the endlessly complex real world into something we can understand and work with as humans.
